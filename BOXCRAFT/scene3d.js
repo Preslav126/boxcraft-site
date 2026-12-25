@@ -696,7 +696,11 @@
   }
 
   // ---------- Interactive WebGL Stage ----------
-  function createWebGLStage(container, initialPreset) {
+  function createWebGLStage(container, initialPreset, opts) {
+    const isMini = !!(opts && opts.mini);
+    const withRings = opts && typeof opts.rings === "boolean" ? opts.rings : !isMini;
+    const initPhase = (opts && typeof opts.phase === "number") ? opts.phase : 0;
+
     const canvas = document.createElement("canvas");
     canvas.className = "scene3d-canvas";
     canvas.setAttribute("aria-hidden", "true");
@@ -708,7 +712,7 @@
     if (!gl) {
       // Fallback to Canvas 2D software 3D renderer
       container.removeChild(canvas);
-      return createSoftware3DStage(container, initialPreset, true);
+      return createSoftware3DStage(container, initialPreset, !isMini);
     }
 
     const vs = compileShader(gl, gl.VERTEX_SHADER, VS_SRC);
@@ -759,8 +763,9 @@
     let currentVerts = 0;
 
     function loadPreset(name) {
-      if (!meshCache[name]) meshCache[name] = buildPreset(name);
-      const mesh = meshCache[name];
+      const key = `${name}:${withRings ? 1 : 0}`;
+      if (!meshCache[key]) meshCache[key] = buildPreset(name, { rings: withRings });
+      const mesh = meshCache[key];
       gl.bindBuffer(gl.ARRAY_BUFFER, bufPos);
       gl.bufferData(gl.ARRAY_BUFFER, mesh.positions, gl.STATIC_DRAW);
       gl.bindBuffer(gl.ARRAY_BUFFER, bufNrm);
@@ -787,22 +792,31 @@
     }
 
     // State & smooth interactive physics
-    let rotX = 0.24;
-    let rotY = -0.35;
+    let rotX = isMini ? 0.22 : 0.24;
+    let rotY = -0.35 + initPhase;
     let velX = 0;
     let velY = 0;
     let hoverX = 0;
     let hoverY = 0;
+    let cardHovered = false;
     let dragging = false;
     let dragMoved = false;
     let lastPX = 0;
     let lastPY = 0;
     let lastInteract = -10000;
-    let scaleAnim = 0.85;
+    let scaleAnim = 0.88;
     let pulseScale = 0;
     let width = 1, height = 1;
     let visible = true;
     let rafId = null;
+
+    if (isMini) {
+      const parentCard = container.closest(".pkg");
+      if (parentCard) {
+        parentCard.addEventListener("pointerenter", () => { cardHovered = true; });
+        parentCard.addEventListener("pointerleave", () => { cardHovered = false; });
+      }
+    }
 
     function resize() {
       const rect = container.getBoundingClientRect();
@@ -878,24 +892,27 @@
         velY *= 0.94;
         velX *= 0.94;
         if (!REDUCED_MOTION && now - lastInteract > 2200) {
-          rotY += 0.0055;
+          rotY += cardHovered ? 0.022 : (isMini ? 0.0085 : 0.0055);
           // Gentle return toward neutral X angle
-          rotX += (0.20 - rotX) * 0.008;
+          rotX += ((isMini ? 0.22 : 0.20) - rotX) * 0.01;
         }
         rotX = Math.max(-1.05, Math.min(1.05, rotX));
       }
 
-      scaleAnim += (1.0 - scaleAnim) * 0.12;
+      const targetScale = cardHovered ? 1.07 : 1.0;
+      scaleAnim += (targetScale - scaleAnim) * 0.14;
       pulseScale *= 0.88;
       const sc = scaleAnim + pulseScale;
-      const bobY = REDUCED_MOTION ? 0 : Math.sin(t * 1.65) * 0.075;
+      const bobY = REDUCED_MOTION ? 0 : Math.sin(t * 1.85 + initPhase) * (isMini ? 0.055 : 0.075);
 
       applyPalette();
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
-      const proj = mat4Perspective(0.68, width / height, 0.1, 30);
-      let mv = mat4Translate(0, bobY - 0.03, -4.45);
+      const fov = isMini ? 0.56 : 0.68;
+      const camZ = isMini ? -4.55 : -4.45;
+      const proj = mat4Perspective(fov, width / height, 0.1, 30);
+      let mv = mat4Translate(0, bobY - (isMini ? 0.02 : 0.03), camZ);
       mv = mat4Mul(mv, mat4RotateX(rotX + hoverY * 0.12));
       mv = mat4Mul(mv, mat4RotateY(rotY + hoverX * 0.18));
       mv = mat4Mul(mv, mat4Scale(sc, sc, sc));
@@ -1153,10 +1170,12 @@
       createWebGLStage(pkgMount, preset);
     }
 
-    // 3. Package Card Mini Real-Time 3D Previews (Zero WebGL context limit!)
-    document.querySelectorAll("[data-card-3d]").forEach((el) => {
+    // 3. Package Card Mini Real-Time 3D Previews (True WebGL GPU z-buffer — crisp & zero sorting bugs!)
+    document.querySelectorAll("[data-card-3d]").forEach((el, idx) => {
       const preset = el.getAttribute("data-card-3d");
-      if (preset) createSoftware3DStage(el, preset, false);
+      if (preset) {
+        createWebGLStage(el, preset, { mini: true, rings: false, phase: idx * 0.55 });
+      }
     });
   });
 })();

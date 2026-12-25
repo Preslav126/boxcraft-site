@@ -41,47 +41,10 @@
     }
   }
 
-  // ---------- 2. Silky Ambient Cursor Glow Follower ----------
-  function initCursorGlow() {
-    if (REDUCED || COARSE || window.innerWidth <= 768) return;
-    const glow = document.createElement("div");
-    glow.className = "cursor-glow";
-    glow.setAttribute("aria-hidden", "true");
-    document.body.appendChild(glow);
+  // ---------- 2. Cursor glow intentionally disabled (keeps non-AI crisp arcade look) ----------
+  function initCursorGlow() {}
 
-    let tx = -500, ty = -500;
-    let cx = -500, cy = -500;
-    let started = false;
-    let rafId = null;
-
-    function tick() {
-      cx += (tx - cx) * 0.12;
-      cy += (ty - cy) * 0.12;
-      glow.style.transform = `translate3d(${(cx - 210).toFixed(1)}px, ${(cy - 210).toFixed(1)}px, 0)`;
-      if (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        rafId = null;
-      }
-    }
-
-    document.addEventListener("pointermove", (e) => {
-      tx = e.clientX;
-      ty = e.clientY;
-      if (!started) {
-        cx = tx;
-        cy = ty;
-        started = true;
-        glow.classList.add("is-active");
-      }
-      if (rafId === null) rafId = requestAnimationFrame(tick);
-    }, { passive: true });
-
-    document.addEventListener("pointerleave", () => glow.classList.remove("is-active"));
-    document.addEventListener("pointerenter", () => { if (started) glow.classList.add("is-active"); });
-  }
-
-  // ---------- 3. Sticky Pill Header Scroll Elevation & Progress ----------
+  // ---------- 3. Smart Sticky Pill Header (hide on scroll down, show on scroll up — steal-an-egg feel) ----------
   function initScrollChrome() {
     const header = document.querySelector(".site-header");
     const pill = document.querySelector(".nav-pill");
@@ -92,10 +55,17 @@
     progress.setAttribute("aria-hidden", "true");
     pill.appendChild(progress);
 
+    let lastY = window.scrollY || 0;
     let ticking = false;
     function update() {
       const y = window.scrollY || 0;
       header.classList.toggle("is-scrolled", y > 24);
+      if (y > 140 && y > lastY + 4) {
+        header.classList.add("nav-hidden");
+      } else if (y < lastY - 4 || y <= 140) {
+        header.classList.remove("nav-hidden");
+      }
+      lastY = y;
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       progress.style.transform = `scaleX(${Math.min(1, Math.max(0, y / max))})`;
       ticking = false;
@@ -146,7 +116,7 @@
       const parent = el.parentElement;
       if (parent && (parent.classList.contains("steps") || parent.classList.contains("faq"))) {
         const idx = Array.from(parent.children).indexOf(el);
-        el.style.setProperty("--reveal-delay", `${Math.min(idx * 60, 300)}ms`);
+        el.style.setProperty("--reveal-delay", `${Math.min(idx * 80, 320)}ms`);
       }
     });
 
@@ -213,6 +183,56 @@
     });
   }
 
+  // ---------- 9. Scroll-Driven Hero Recede + Showcase Depth (steal-an-egg camera walk-through feel) ----------
+  function initScrollParallax() {
+    if (REDUCED || COARSE) return;
+    const hero = document.querySelector(".hero-store");
+    const showcase = document.querySelector(".showcase-card");
+    const pkgCards = Array.from(document.querySelectorAll(".packages .pkg"));
+    if (!hero && !showcase) return;
+
+    let ticking = false;
+    function update() {
+      const y = window.scrollY || 0;
+      if (hero) {
+        const p = Math.min(1, y / 460);
+        const shift = p * 26;
+        const sc = 1 - p * 0.06;
+        const op = 1 - p * 0.78;
+        hero.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
+        hero.style.opacity = op.toFixed(3);
+      }
+      if (pkgCards.length === 5 && y > 0 && y < 700) {
+        const p = Math.min(1, Math.max(0, (y - 60) / 520));
+        pkgCards.forEach((card, i) => {
+          if (card.classList.contains("is-tilting")) return;
+          const spread = (i - 2) * p * 8;
+          const lift = Math.abs(i - 2) * p * 6;
+          card.style.transform = `translate3d(${spread.toFixed(1)}px, ${lift.toFixed(1)}px, 0)`;
+        });
+      } else if (y === 0) {
+        pkgCards.forEach((card) => {
+          if (!card.classList.contains("is-tilting")) card.style.transform = "";
+        });
+      }
+      if (showcase) {
+        const rect = showcase.getBoundingClientRect();
+        const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
+        const clamped = Math.max(-1, Math.min(1, offset));
+        showcase.style.transform = `translate3d(0, ${(clamped * 18).toFixed(1)}px, 0)`;
+      }
+      ticking = false;
+    }
+
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    update();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initAnnouncementBar();
     initCursorGlow();
@@ -222,5 +242,6 @@
     initTiltCards();
     initStepRail();
     initFaq();
+    initScrollParallax();
   });
 })();
