@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://boxcraft-order.preslav1226.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Пакет — BOX CRAFT</title>
-  <meta name="description" content="Детайли за пакет V-Bucks като Gift в Fortnite. Без парола, плащане с Revolut." />
+  <meta name="description" content="Детайли за пакет V-Bucks като Gift в Fortnite. Без парола, поръчка през тикет в Discord." />
   <meta name="theme-color" content="#02060e" />
   <link rel="icon" type="image/png" href="logo.png" />
   <script src="theme-init.js"></script>
@@ -59,9 +59,9 @@
 
         <aside class="pkg-side">
           <p class="pkg-price-big" id="pkgPrice"></p>
-          <p class="muted small">Цената е в евро. Плащане с Revolut.</p>
+          <p class="muted small">Цената е в евро. Завършване през тикет в Discord.</p>
           <button type="button" class="btn btn-accent full" id="pkgOrderBtn" data-order-vb="">Поръчай този пакет</button>
-          <p class="muted small">Поръчката се регистрира веднага, а доставката започва след плащането.</p>
+          <p class="muted small">Получаваш код на поръчката — влез в Discord, отвори тикет и го напиши вътре.</p>
         </aside>
       </div>
 
@@ -143,18 +143,18 @@
 
           <p id="formError" class="form-error" role="alert" hidden></p>
 
-          <button type="submit" class="btn btn-accent full" id="submitOrderBtn">Продължи към плащане с Revolut</button>
+          <button type="submit" class="btn btn-accent full" id="submitOrderBtn">Изпрати поръчката</button>
         </form>
       </div>
 
       <div id="orderSuccessStep" hidden>
         <div class="success-icon" aria-hidden="true">✓</div>
         <h3>Поръчката е регистрирана</h3>
-        <p class="success-sub">Данните ти са при нас. Остава да направиш превода в евро по Revolut.</p>
+        <p class="success-sub">Заявката ти е при нас. Влез в Discord групата, отвори тикет и напиши кода на поръчката — оттам ще се оправим.</p>
 
         <div class="pay-box">
           <div class="pay-row">
-            <span>Номер на поръчка</span>
+            <span>Код на поръчка</span>
             <span class="pay-val">
               <strong id="generatedOrderId">#BC-0000</strong>
               <button type="button" class="copy-btn" data-copy-target="generatedOrderId">Копирай</button>
@@ -164,15 +164,10 @@
             <span>Сума</span>
             <strong id="finalPriceDisplay">0.00 €</strong>
           </div>
-          <div class="pay-row">
-            <span>Revolut</span>
-            <span class="pay-val">
-              <strong id="revolutTagDisplay">@d_petkov85</strong>
-              <button type="button" class="copy-btn" data-copy-target="revolutTagDisplay">Копирай</button>
-            </span>
-          </div>
-          <p class="pay-note">В основанието на превода напиши само номера на поръчката (<span id="noteOrderId">#BC-0000</span>).</p>
+          <p class="pay-note">Копирай кода (<span id="noteOrderId">#BC-0000</span>), влез в Discord сървъра ни, отвори тикет и го напиши вътре, за да довършим поръчката.</p>
         </div>
+
+        <a href="https://discord.gg/M9mav67Mfw" target="_blank" rel="noopener noreferrer" class="btn btn-accent full" style="margin-bottom: 10px;">Влез в Discord и отвори тикет</a>
 
         <div class="timer">
           <span>Време до изпращане на Gift-а</span>

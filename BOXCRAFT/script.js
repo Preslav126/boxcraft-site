@@ -16,31 +16,31 @@ const PACKAGES = [
     vb: 800, price: 6.21, type: "Стартов",
     desc: "За Uncommon скинове, кирки и емоти от магазина.",
     long: "Подходящ за първа поръчка или за по-малък предмет от Item Shop.",
-    features: ["Доставка като Gift", "Без парола", "Плащане с Revolut"]
+    features: ["Доставка като Gift", "Без парола", "Завършване в Discord тикет"]
   },
   {
     vb: 2400, price: 16.21, type: "Популярен",
     desc: "За Epic и Legendary скинове или нови колаборации.",
     long: "Най-често избирания пакет за предмети от по-висок рейтинг.",
-    features: ["Доставка като Gift", "Без парола", "Плащане с Revolut"]
+    features: ["Доставка като Gift", "Без парола", "Завършване в Discord тикет"]
   },
   {
     vb: 4500, price: 22.21, type: "Bundle",
     desc: "За комплект със скин, раница, кирка и glider.",
     long: "Удобен, когато искаш цял комплект наведнъж.",
-    features: ["Доставка като Gift", "Без парола", "Плащане с Revolut"]
+    features: ["Доставка като Gift", "Без парола", "Завършване в Discord тикет"]
   },
   {
     vb: 9000, price: 34.21, type: "Mega",
     desc: "За няколко големи комплекта или целия сезон.",
     long: "Голям пакет за няколко предмета. Поръчката се маркира като VIP.",
-    features: ["Доставка като Gift", "Без парола", "Плащане с Revolut"]
+    features: ["Доставка като Gift", "Без парола", "Завършване в Discord тикет"]
   },
   {
     vb: 12500, price: 51.21, type: "Максимален",
     desc: "За колекционери, които искат голяма част от Item Shop.",
     long: "Най-големият пакет. Поръчката се маркира като VIP.",
-    features: ["Доставка като Gift", "Без парола", "Плащане с Revolut"]
+    features: ["Доставка като Gift", "Без парола", "Завършване в Discord тикет"]
   }
 ];
 
@@ -234,7 +234,7 @@ function cooldownLeftMs() {
 function setBusy(isBusy) {
   const btn = $("submitOrderBtn");
   btn.disabled = isBusy;
-  btn.textContent = isBusy ? "Изпращане..." : "Продължи към плащане с Revolut";
+  btn.textContent = isBusy ? "Изпращане..." : "Изпрати поръчката";
 }
 
 async function submitOrder(e) {
@@ -304,7 +304,7 @@ async function submitOrder(e) {
     $("generatedOrderId").textContent = result.orderId;
     $("noteOrderId").textContent = result.orderId;
     $("finalPriceDisplay").textContent = fmtPrice(activePkg.price);
-    $("revolutTagDisplay").textContent = CONFIG.REVOLUT_TAG;
+    if ($("revolutTagDisplay")) $("revolutTagDisplay").textContent = CONFIG.REVOLUT_TAG;
 
     $("orderFormStep").hidden = true;
     $("orderSuccessStep").hidden = false;
