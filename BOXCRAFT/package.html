@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://boxcraft-order.preslav1226.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Пакет — BOX CRAFT</title>
+  <meta name="description" content="Детайли за пакет V-Bucks като Gift в Fortnite. Без парола, плащане с Revolut." />
+  <meta name="theme-color" content="#02060e" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <script src="theme-init.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="nav-pill">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="BOX CRAFT лого" class="brand-logo" />
+        <span>BOX CRAFT</span>
+      </a>
+
+      <nav class="menu" aria-label="Основна навигация">
+        <a href="index.html#packages">Пакети</a>
+        <a href="index.html#how-it-works">Как работи</a>
+        <a href="index.html#faq">Въпроси</a>
+        <a href="rules.html">Правила</a>
+      </nav>
+
+      <div class="actions">
+        <button type="button" class="btn btn-ghost btn-small" data-theme-toggle aria-pressed="true">Светла тема</button>
+        <a class="btn btn-cyber btn-small" href="https://discord.gg/M9mav67Mfw" target="_blank" rel="noopener noreferrer">Discord</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <a class="back" href="index.html#packages">← Всички пакети</a>
+
+      <div id="pkgMissing" class="empty" hidden>
+        <h1>Пакетът не е намерен</h1>
+        <p>Виж наличните пакети на <a href="index.html#packages">началната страница</a>.</p>
+      </div>
+
+      <div id="pkgRoot" class="pkg-page">
+        <div class="pkg-main">
+          <div class="pkg-showcase">
+            <div class="stage3d pkg-stage3d" id="pkg3d" aria-hidden="true"></div>
+          </div>
+          <p class="eyebrow" id="pkgType"></p>
+          <h1 id="pkgTitle"></h1>
+          <p class="lead" id="pkgDesc" style="margin: 0 0 12px;"></p>
+          <p class="pkg-long" id="pkgLong"></p>
+          <span class="vip-tag" id="pkgVip" hidden>VIP пакет</span>
+          <ul class="pkg-list" id="pkgFeatures"></ul>
+        </div>
+
+        <aside class="pkg-side">
+          <p class="pkg-price-big" id="pkgPrice"></p>
+          <p class="muted small">Цената е в евро. Плащане с Revolut.</p>
+          <button type="button" class="btn btn-accent full" id="pkgOrderBtn" data-order-vb="">Поръчай този пакет</button>
+          <p class="muted small">Поръчката се регистрира веднага, а доставката започва след плащането.</p>
+        </aside>
+      </div>
+
+      <div class="other">
+        <h2>Други пакети</h2>
+        <div class="links">
+          <a href="package.html?vb=800">800 V-Bucks</a>
+          <a href="package.html?vb=2400">2 400 V-Bucks</a>
+          <a href="package.html?vb=4500">4 500 V-Bucks</a>
+          <a href="package.html?vb=9000">9 000 V-Bucks (VIP)</a>
+          <a href="package.html?vb=12500">12 500 V-Bucks (VIP)</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <div>
+          <a href="index.html" class="brand brand-small">
+            <img src="logo.png" alt="BOX CRAFT лого" class="brand-logo" />
+            <span>BOX CRAFT</span>
+          </a>
+          <p class="disclaimer">BOX CRAFT не е свързан с Epic Games, Inc. Fortnite и V-Bucks са търговски марки на Epic Games.</p>
+        </div>
+        <div class="pay-badges">
+          <a class="pay-badge" href="index.html#packages" style="text-decoration: none;">Пакети</a>
+          <a class="pay-badge" href="rules.html" style="text-decoration: none;">Правила</a>
+          <a class="pay-badge" href="https://discord.gg/M9mav67Mfw" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">Discord</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модален прозорец за поръчка -->
+  <div class="modal-backdrop" id="orderModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Затвори">&times;</button>
+
+      <div id="orderFormStep">
+        <p class="eyebrow" id="selectedSummary">Избран пакет</p>
+        <h3 id="modalTitle">Данни за поръчката</h3>
+        <p class="vip-note" id="vipNote" hidden>VIP поръчка: ще бъде маркирана като приоритетна в нашата система.</p>
+
+        <form id="checkoutForm" novalidate>
+          <div class="hp" aria-hidden="true">
+            <label>Не попълвай това поле
+              <input type="text" id="hpField" name="website" tabindex="-1" autocomplete="off" />
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label for="epicName">Epic Games никнейм (Display Name) *</label>
+            <input type="text" id="epicName" placeholder="Напр. NinjaBG_2026" maxlength="200" autocomplete="off" required />
+            <small>3–16 символа: букви, цифри, _ . или -</small>
+          </div>
+
+          <div class="form-group">
+            <label for="discordTag">Discord username *</label>
+            <input type="text" id="discordTag" placeholder="Напр. player123" maxlength="200" autocomplete="off" required />
+            <small>За да ти пишем, когато приемем поръчката.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="customerEmail">Имейл *</label>
+            <input type="email" id="customerEmail" placeholder="name@example.com" maxlength="200" autocomplete="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="desiredSkin">Кой скин или предмет искаш? (по желание)</label>
+            <input type="text" id="desiredSkin" placeholder="Напр. Aura или ще избера по-късно" maxlength="80" autocomplete="off" />
+          </div>
+
+          <label class="consent">
+            <input type="checkbox" id="agreeTerms" />
+            <span>Прочетох <a href="rules.html" target="_blank" rel="noopener noreferrer">правилата</a>, приемам ги и се съгласявам данните ми да се използват за обработка на поръчката. Ако съм под 18 години, поръчката е със съгласието на родител.</span>
+          </label>
+
+          <p id="formError" class="form-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn-accent full" id="submitOrderBtn">Продължи към плащане с Revolut</button>
+        </form>
+      </div>
+
+      <div id="orderSuccessStep" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h3>Поръчката е регистрирана</h3>
+        <p class="success-sub">Данните ти са при нас. Остава да направиш превода в евро по Revolut.</p>
+
+        <div class="pay-box">
+          <div class="pay-row">
+            <span>Номер на поръчка</span>
+            <span class="pay-val">
+              <strong id="generatedOrderId">#BC-0000</strong>
+              <button type="button" class="copy-btn" data-copy-target="generatedOrderId">Копирай</button>
+            </span>
+          </div>
+          <div class="pay-row">
+            <span>Сума</span>
+            <strong id="finalPriceDisplay">0.00 €</strong>
+          </div>
+          <div class="pay-row">
+            <span>Revolut</span>
+            <span class="pay-val">
+              <strong id="revolutTagDisplay">@d_petkov85</strong>
+              <button type="button" class="copy-btn" data-copy-target="revolutTagDisplay">Копирай</button>
+            </span>
+          </div>
+          <p class="pay-note">В основанието на превода напиши само номера на поръчката (<span id="noteOrderId">#BC-0000</span>).</p>
+        </div>
+
+        <div class="timer">
+          <span>Време до изпращане на Gift-а</span>
+          <strong id="giftTimer">48:00:00</strong>
+          <small>Отброяването започва при поръчката. Точният старт се определя от поканата в Fortnite.</small>
+        </div>
+
+        <button class="btn btn-ghost full" id="doneModalBtn" type="button">Затвори</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="chat.js"></script>
+  <script src="scene3d.js"></script>
+  <script src="interactions.js"></script>
+</body>
+</html>
