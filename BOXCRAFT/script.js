@@ -2,6 +2,9 @@
 // НАСТРОЙКИ
 // ==========================================
 const CONFIG = {
+  // true = ИСТИНСКИ ДЕМО РЕЖИМ (не изпраща никакви реални поръчки или данни)
+  // false = реален режим (връща се веднага, когато имаш регистрирана фирма)
+  DEMO_MODE: true,
   // Локална Netlify функция (без CORS, крие Discord webhook-а)
   ORDER_URL: "/.netlify/functions/order",
   REVOLUT_TAG: "@d_petkov85",
@@ -234,7 +237,11 @@ function cooldownLeftMs() {
 function setBusy(isBusy) {
   const btn = $("submitOrderBtn");
   btn.disabled = isBusy;
-  btn.textContent = isBusy ? "Изпращане..." : "Изпрати поръчката";
+  if (CONFIG.DEMO_MODE) {
+    btn.textContent = isBusy ? "Симулиране..." : "Тествай поръчка (Демо)";
+  } else {
+    btn.textContent = isBusy ? "Изпращане..." : "Изпрати поръчката";
+  }
 }
 
 async function submitOrder(e) {
@@ -267,6 +274,19 @@ async function submitOrder(e) {
   }
 
   const { epic, discord, email, skin } = check.data;
+
+  // ДЕМО РЕЖИМ: симулира локално в браузъра, БЕЗ да праща данни никъде
+  if (CONFIG.DEMO_MODE) {
+    const demoId = `#DEMO-${Math.floor(1000 + Math.random() * 9000)}`;
+    $("generatedOrderId").textContent = demoId;
+    $("noteOrderId").textContent = demoId;
+    $("finalPriceDisplay").textContent = fmtPrice(activePkg.price);
+    $("orderFormStep").hidden = true;
+    $("orderSuccessStep").hidden = false;
+    startTimer(Date.now());
+    return;
+  }
+
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), CONFIG.REQUEST_TIMEOUT_MS);
   setBusy(true);

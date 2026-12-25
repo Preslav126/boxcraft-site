@@ -143,36 +143,34 @@
 
           <p id="formError" class="form-error" role="alert" hidden></p>
 
-          <button type="submit" class="btn btn-accent full" id="submitOrderBtn">Изпрати поръчката</button>
+          <button type="submit" class="btn btn-accent full" id="submitOrderBtn">Тествай поръчка (Демо)</button>
         </form>
       </div>
 
       <div id="orderSuccessStep" hidden>
         <div class="success-icon" aria-hidden="true">✓</div>
-        <h3>Поръчката е регистрирана</h3>
-        <p class="success-sub">Заявката ти е при нас. Влез в Discord групата, отвори тикет и напиши кода на поръчката — оттам ще се оправим.</p>
+        <h3>Демо поръчка (не е изпратена)</h3>
+        <p class="success-sub">Сайтът е в <strong>демо режим</strong>. Данните ти <strong>не са изпратени</strong> никъде и не се обработват реални поръчки или плащания.</p>
 
         <div class="pay-box">
           <div class="pay-row">
-            <span>Код на поръчка</span>
+            <span>Демо код</span>
             <span class="pay-val">
-              <strong id="generatedOrderId">#BC-0000</strong>
+              <strong id="generatedOrderId">#DEMO-0000</strong>
               <button type="button" class="copy-btn" data-copy-target="generatedOrderId">Копирай</button>
             </span>
           </div>
           <div class="pay-row">
-            <span>Сума</span>
+            <span>Демо сума</span>
             <strong id="finalPriceDisplay">0.00 €</strong>
           </div>
-          <p class="pay-note">Копирай кода (<span id="noteOrderId">#BC-0000</span>), влез в Discord сървъра ни, отвори тикет и го напиши вътре, за да довършим поръчката.</p>
+          <p class="pay-note">Това е само симулация (<span id="noteOrderId">#DEMO-0000</span>). Реална поръчка не е създадена.</p>
         </div>
 
-        <a href="https://discord.gg/hjCHzsXUeb" target="_blank" rel="noopener noreferrer" class="btn btn-accent full" style="margin-bottom: 10px;">Влез в Discord и отвори тикет</a>
-
         <div class="timer">
-          <span>Време до изпращане на Gift-а</span>
+          <span>Примерен таймер (демо)</span>
           <strong id="giftTimer">48:00:00</strong>
-          <small>Отброяването започва при поръчката. Точният старт се определя от поканата в Fortnite.</small>
+          <small>Само за демонстрация на интерфейса.</small>
         </div>
 
         <button class="btn btn-ghost full" id="doneModalBtn" type="button">Затвори</button>
