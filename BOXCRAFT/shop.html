@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://fortnite-api.com https://yquysgcgjmgshhifftxl.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Item Shop — BOX CRAFT</title>
+  <meta name="description" content="Актуалният дневен Fortnite Item Shop — избери скин, кирка, емоция или комплект и поръчай като Gift през Discord." />
+  <meta name="theme-color" content="#02060e" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <script src="theme-init.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="announce-bar" role="region" aria-label="Важна информация">
+    <div class="announce-inner">
+      <div class="announce-slide active">
+        <span>Дневният Item Shop се обновява автоматично · Избери предмет и го поискай като Gift</span>
+        <a href="https://discord.gg/hjCHzsXUeb" target="_blank" rel="noopener noreferrer" class="announce-pill">Discord →</a>
+      </div>
+      <div class="announce-slide">
+        <span>Първа поръчка? Трябва да сме приятели във Fortnite поне 48 часа</span>
+        <a href="index.html#how-it-works" class="announce-pill">Как работи →</a>
+      </div>
+      <div class="announce-dots" aria-label="Превключи съобщение">
+        <button type="button" class="active" aria-label="Съобщение 1"></button>
+        <button type="button" aria-label="Съобщение 2"></button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="nav-pill">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="BOX CRAFT лого" class="brand-logo" />
+        <span>BOX CRAFT</span>
+      </a>
+
+      <nav class="menu" aria-label="Основна навигация">
+        <a href="index.html#packages">Пакети</a>
+        <a href="shop.html" aria-current="page">Item Shop</a>
+        <a href="index.html#how-it-works">Как работи</a>
+        <a href="index.html#faq">Въпроси</a>
+        <a href="rules.html">Правила</a>
+      </nav>
+
+      <div class="actions">
+        <button type="button" class="btn btn-ghost btn-small" data-theme-toggle aria-pressed="true">Светла тема</button>
+        <a class="btn btn-cyber btn-small" href="https://discord.gg/hjCHzsXUeb" target="_blank" rel="noopener noreferrer">Discord</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-store shop-hero">
+      <div class="container">
+        <p class="eyebrow">Дневен магазин · Автоматично обновяване</p>
+        <h1>Fortnite <span class="text-cyan">Item Shop</span></h1>
+        <p class="lead">
+          Избери скин, кирка, емоция или комплект от днешния магазин, копирай заявката и я прати в тикета си в Discord — ще ти го изпратим като Gift.
+        </p>
+
+        <div class="shop-meta">
+          <div class="shop-reset">
+            <span>Обновяване след</span>
+            <strong id="shopResetTimer">--:--:--</strong>
+          </div>
+          <div class="shop-count">
+            <span>Налични предмети</span>
+            <strong id="shopCount">—</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shop-controls-wrap">
+      <div class="container">
+        <div class="shop-controls">
+          <div class="shop-search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="shopSearch" placeholder="Търси скин, кирка, емоция, bundle..." maxlength="60" autocomplete="off" />
+          </div>
+
+          <div class="shop-filters" role="group" aria-label="Филтър по категория">
+            <button type="button" class="filter-pill active" data-filter="all">Всички</button>
+            <button type="button" class="filter-pill" data-filter="outfit">Скинове</button>
+            <button type="button" class="filter-pill" data-filter="bundle">Комплекти</button>
+            <button type="button" class="filter-pill" data-filter="pickaxe">Кирки</button>
+            <button type="button" class="filter-pill" data-filter="emote">Емоти</button>
+            <button type="button" class="filter-pill" data-filter="cheap">До 1 000 VB</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shop-section">
+      <div class="container">
+        <div id="shopStatus" class="shop-status">
+          <span class="shop-spinner" aria-hidden="true"></span>
+          <span>Зареждаме актуалния Fortnite Item Shop...</span>
+        </div>
+
+        <div id="shopGrid" class="shop-grid" hidden></div>
+
+        <div id="shopEmpty" class="empty" hidden>
+          <h3>Няма намерени предмети</h3>
+          <p>Пробвай друга дума за търсене или избери „Всички“.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <div>
+          <a href="index.html" class="brand brand-small">
+            <img src="logo.png" alt="BOX CRAFT лого" class="brand-logo" />
+            <span>BOX CRAFT</span>
+          </a>
+          <p class="disclaimer">BOX CRAFT не е свързан с Epic Games, Inc. Данните за магазина се зареждат автоматично от Fortnite API.</p>
+        </div>
+        <div class="pay-badges">
+          <a class="pay-badge" href="index.html#packages" style="text-decoration: none;">Пакети</a>
+          <a class="pay-badge" href="rules.html" style="text-decoration: none;">Правила</a>
+          <a class="pay-badge" href="https://discord.gg/hjCHzsXUeb" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">Discord</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модал за заявка на Gift от Item Shop -->
+  <div class="modal-backdrop" id="itemModal" aria-hidden="true">
+    <div class="modal-box item-modal-box" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle">
+      <button class="modal-close" id="closeItemModal" type="button" aria-label="Затвори">&times;</button>
+
+      <div class="item-modal-head" id="itemModalArt">
+        <img id="itemModalImg" src="" alt="" />
+        <span class="item-rarity-tag" id="itemModalRarity"></span>
+      </div>
+
+      <p class="eyebrow" id="itemModalType" style="margin-top: 14px;">Item</p>
+      <h3 id="itemModalTitle" style="margin-bottom: 6px;">—</h3>
+      <p class="muted small" id="itemModalDesc" style="margin-bottom: 14px;"></p>
+
+      <div class="pay-box" style="margin-bottom: 14px;">
+        <div class="pay-row">
+          <span>Цена</span>
+          <strong id="itemModalPrice" class="text-cyan">0 V-Bucks</strong>
+        </div>
+        <div class="form-group" style="margin: 10px 0 4px;">
+          <label for="itemEpicInput">Твоят Epic Display Name (по желание)</label>
+          <input type="text" id="itemEpicInput" placeholder="Напр. NinjaBG_2026" maxlength="20" autocomplete="off" />
+        </div>
+        <div class="pay-row" style="border-top: 1px solid var(--line); padding-top: 10px; align-items: flex-start; flex-direction: column; gap: 6px;">
+          <span class="small muted">Готово съобщение за тикета ти:</span>
+          <code id="itemRequestText" class="request-code"></code>
+          <button type="button" class="copy-btn" data-copy-target="itemRequestText">Копирай заявката</button>
+        </div>
+      </div>
+
+      <a class="btn btn-discord full" href="https://discord.gg/hjCHzsXUeb" target="_blank" rel="noopener noreferrer">Отвори тикет в <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span class="btn-arrow">→</span></a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="auth.js"></script>
+  <script src="chat.js"></script>
+  <script src="interactions.js"></script>
+  <script src="shop.js"></script>
+</body>
+</html>

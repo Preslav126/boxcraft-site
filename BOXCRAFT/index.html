@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://boxcraft-order.preslav1226.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://boxcraft-order.preslav1226.workers.dev https://yquysgcgjmgshhifftxl.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>BOX CRAFT — Евтини V-Bucks и скинове като Gift</title>
   <meta name="description" content="V-Bucks и скинове за Fortnite, изпратени директно в играта като Gift. Без парола, поръчка през тикет в Discord." />
@@ -42,6 +42,7 @@
 
       <nav class="menu" aria-label="Основна навигация">
         <a href="index.html#packages">Пакети</a>
+        <a href="shop.html">Item Shop</a>
         <a href="index.html#how-it-works">Как работи</a>
         <a href="index.html#faq">Въпроси</a>
         <a href="rules.html">Правила</a>
@@ -178,28 +179,28 @@
             <span class="step-num">1</span>
             <div class="step-copy">
               <h3>Избираш пакет</h3>
-              <p>Попълваш Epic никнейм, Discord и имейл без парола.</p>
+              <p>Поръчваш V-Bucks през Discord тикет — записваме баланса ти.</p>
             </div>
           </li>
           <li class="step">
             <span class="step-num">2</span>
             <div class="step-copy">
-              <h3>Отваряш тикет</h3>
-              <p>Влизаш в нашия Discord сървър, отваряш тикет и пращаш кода.</p>
+              <h3>Даваш никнейм</h3>
+              <p>Изпращаш Epic Display Name (без парола) и приемаш поканата.</p>
             </div>
           </li>
           <li class="step">
             <span class="step-num">3</span>
             <div class="step-copy">
-              <h3>Приемаш поканата</h3>
-              <p>По правило на Epic чакаш 48 часа като приятели в играта.</p>
+              <h3>Изчакваш 48 часа</h3>
+              <p>Правило на Epic Games за подаръци между нови приятели.</p>
             </div>
           </li>
           <li class="step">
             <span class="step-num">4</span>
             <div class="step-copy">
-              <h3>Получаваш Gift-а</h3>
-              <p>Избираш предмет от Item Shop и го пращаме в лобито ти.</p>
+              <h3>Избираш от <a href="shop.html" style="color:var(--cyan);">Item Shop</a></h3>
+              <p>Харесваш скин, кирка или емоция и ти я пращаме като Gift.</p>
             </div>
           </li>
         </ol>
@@ -307,6 +308,7 @@
           <h4>Навигация</h4>
           <nav class="footer-links" aria-label="Линкове във футъра">
             <a href="index.html#packages">Пакети</a>
+            <a href="shop.html">Item Shop</a>
             <a href="index.html#how-it-works">Как работи</a>
             <a href="index.html#faq">Въпроси</a>
             <a href="rules.html">Правила</a>
@@ -414,6 +416,7 @@
   </div>
 
   <script src="script.js"></script>
+  <script src="auth.js"></script>
   <script src="chat.js"></script>
   <script src="scene3d.js"></script>
   <script src="interactions.js"></script>
