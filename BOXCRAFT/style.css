@@ -500,6 +500,37 @@ main, header, footer { position: relative; z-index: 1; }
   box-shadow: 0 1px 0 #09768e !important;
 }
 
+/* White pill "Buy on Discord ->" button (matching reference) */
+.btn-discord {
+  background: #f5f7fb;
+  color: #090e18;
+  border-color: #d6deea;
+  border-radius: 999px;
+  gap: 6px;
+  box-shadow: 0 3px 0 rgba(10, 18, 32, 0.35), 0 8px 18px -10px rgba(255, 255, 255, 0.25);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.18s ease;
+}
+.btn-discord:hover {
+  background: #ffffff;
+  color: #05080f;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 rgba(10, 18, 32, 0.4), 0 12px 22px -10px rgba(255, 255, 255, 0.32);
+}
+.btn-discord:active {
+  transform: translateY(2px) !important;
+  box-shadow: 0 1px 0 rgba(10, 18, 32, 0.4) !important;
+}
+.btn-discord svg { width: 15px; height: 15px; flex-shrink: 0; }
+.btn-discord .btn-arrow { transition: transform 0.18s ease; }
+.btn-discord:hover .btn-arrow { transform: translateX(3px); }
+.pkg-actions .btn-discord {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 9px 10px;
+}
+
 .pkg {
   position: relative;
   display: flex;

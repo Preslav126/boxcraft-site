@@ -4,7 +4,7 @@
 const CONFIG = {
   // true = ИСТИНСКИ ДЕМО РЕЖИМ (не изпраща никакви реални поръчки или данни)
   // false = реален режим (връща се веднага, когато имаш регистрирана фирма)
-  DEMO_MODE: true,
+  DEMO_MODE: false,
   // Локална Netlify функция (без CORS, крие Discord webhook-а)
   ORDER_URL: "/.netlify/functions/order",
   REVOLUT_TAG: "@d_petkov85",
@@ -129,7 +129,7 @@ function renderPackagePage() {
   $("pkgLong").textContent = pkg.long;
   $("pkgPrice").textContent = fmtPrice(pkg.price);
   $("pkgVip").hidden = !isVip(pkg.vb);
-  $("pkgOrderBtn").dataset.orderVb = String(pkg.vb);
+  if ($("pkgOrderBtn")) $("pkgOrderBtn").dataset.orderVb = String(pkg.vb);
 
   const list = $("pkgFeatures");
   list.textContent = "";
