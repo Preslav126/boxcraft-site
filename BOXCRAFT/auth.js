@@ -102,7 +102,14 @@
     }
     try {
       const rows = await sbFetch(`/rest/v1/profiles?id=eq.${encodeURIComponent(session.user.id)}&select=*`);
-      profile = Array.isArray(rows) && rows[0] ? rows[0] : null;
+      profile = Array.isArray(rows) && rows[0] ? rows[0] : {
+        id: session.user.id,
+        email: session.user.email || "",
+        epic_name: "",
+        discord_username: "",
+        vb_bought: 0,
+        vb_spent: 0
+      };
       const ord = await sbFetch(`/rest/v1/gift_orders?user_id=eq.${encodeURIComponent(session.user.id)}&order=created_at.desc&limit=8`);
       orders = Array.isArray(ord) ? ord : [];
     } catch (err) {
@@ -110,6 +117,16 @@
         saveSession(null);
         profile = null;
         orders = [];
+      } else {
+        // Still show logged-in user even if profile fetch hits a transient error
+        profile = {
+          id: session.user.id,
+          email: session.user.email || "",
+          epic_name: "",
+          discord_username: "",
+          vb_bought: 0,
+          vb_spent: 0
+        };
       }
     }
     updateNavUI();
@@ -460,6 +477,13 @@
           p_epic_name: epicName
         })
       });
+      // Notify Discord via Supabase Edge Function (best effort — balance is already deducted safely)
+      if (res && res.order_id) {
+        sbFetch("/functions/v1/notify-gift", {
+          method: "POST",
+          body: JSON.stringify({ order_id: res.order_id })
+        }).catch(() => {});
+      }
       await loadProfileAndOrders();
       msgEl.className = "bc-ok";
       msgEl.textContent = `Заявката за ${itemName} е записана! Оставащ баланс: ${fmt(res.vb_remaining)} VB.`;
